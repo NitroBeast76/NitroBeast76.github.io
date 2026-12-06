@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .wrap{width:min(1080px,100% - 3rem);margin-inline:auto}
- 
+
 /* splash */
 #splash{position:fixed;inset:0;z-index:50;background:var(--black);display:grid;place-items:center;padding:2rem;transition:opacity .7s,visibility .7s}
 #splash.gone{opacity:0;visibility:hidden}
@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #enter{margin-top:2rem;font-family:var(--serif);font-size:2.2rem;color:var(--gold);border-bottom:1px solid var(--wine);padding-bottom:.2rem;opacity:0;transition:opacity .6s}
 #enter.show{opacity:1}
 #enter:hover{color:var(--ivory);border-color:var(--gold)}
- 
+
 /* header */
 header{position:sticky;top:0;z-index:10;background:rgba(5,5,5,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:baseline;padding:1.2rem 0}
@@ -43,7 +43,7 @@ nav{display:flex;gap:1.8rem;font-size:.95rem;color:var(--gold-dim)}
 nav a{border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 nav a:hover{color:var(--gold);border-color:var(--wine)}
 section{scroll-margin-top:4rem}
- 
+
 /* hero */
 .hero{padding:clamp(4rem,10vw,8rem) 0 clamp(3rem,7vw,5rem);display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
 .pfp{width:clamp(110px,18vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid var(--gold);padding:6px;background:var(--ink)}
@@ -57,7 +57,7 @@ section{scroll-margin-top:4rem}
 .btn{display:inline-block;padding:.8rem 1.6rem;border:1px solid var(--gold);color:var(--gold);transition:background .2s,color .2s,border-color .2s}
 .btn:hover,.btn.solid:hover{background:var(--wine);border-color:var(--wine);color:var(--ivory)}
 .btn.solid{background:var(--gold);color:var(--black)}
- 
+
 /* generic sections */
 .sec{padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line)}
 h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5vw,3.4rem);color:var(--gold);line-height:1.1;margin-bottom:.6rem}
@@ -65,7 +65,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5vw,3.4rem);c
 .about p{max-width:38rem;font-family:var(--serif);font-size:1.55rem;line-height:1.5}
 .about p+p{margin-top:1.2rem}
 .about em{color:var(--gold)}
- 
+
 /* releases */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2rem}
 .sleeve{text-align:left;display:block;width:100%}
@@ -76,7 +76,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5vw,3.4rem);c
 .sleeve:hover .cover{transform:translateY(-6px);border-color:var(--wine)}
 .cap{margin-top:.9rem;font-size:.95rem;color:var(--gold-dim)}
 .cap b{display:block;font-weight:500;color:var(--ivory);font-size:1.05rem}
- 
+
 /* dialog */
 dialog{margin:auto;width:min(860px,100% - 2rem);max-height:92vh;overflow:auto;background:var(--ink);color:var(--ivory);border:1px solid var(--gold-dim);padding:0}
 dialog::backdrop{background:rgba(0,0,0,.82)}
@@ -92,31 +92,31 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .d-nav button:hover{color:var(--gold)}
 #close{position:absolute;top:.8rem;right:1rem;z-index:2;font-size:1.6rem;color:var(--ivory);background:rgba(5,5,5,.7);width:2.4rem;height:2.4rem;border-radius:50%}
 #close:hover{background:var(--wine)}
- 
+
 footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--gold-dim);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 footer a:hover{color:var(--gold)}
- 
+
 @media(max-width:640px){.hero{grid-template-columns:1fr}nav{gap:1.1rem}.d-art{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body class="locked">
- 
+
 <div id="splash" role="dialog" aria-label="Welcome">
   <div class="box">
     <div id="boot" aria-live="polite"></div>
     <button id="enter" type="button">click to enter</button>
   </div>
 </div>
- 
+
 <header>
   <div class="wrap">
     <a class="mark" href="#top">Livesyedd</a>
     <nav aria-label="Main"><a href="#about">About</a><a href="#work">Releases</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
- 
+
 <main id="top">
   <div class="wrap hero">
     <img class="pfp" src="https://avatars.githubusercontent.com/u/197675383?v=4" alt="Livesyedd profile picture">
@@ -134,7 +134,7 @@ footer a:hover{color:var(--gold)}
       </div>
     </div>
   </div>
- 
+
   <section id="work" class="sec">
     <div class="wrap">
       <h2>Releases</h2>
@@ -142,7 +142,7 @@ footer a:hover{color:var(--gold)}
       <div class="grid" id="grid"></div>
     </div>
   </section>
- 
+
   <section id="about" class="sec about">
     <div class="wrap">
       <h2>About</h2>
@@ -150,7 +150,7 @@ footer a:hover{color:var(--gold)}
       <p>I like clean, readable code, kind feedback and <em>quiet focus with snacks</em>. I don't like gatekeeping or bugs that make no sense.</p>
     </div>
   </section>
- 
+
   <section id="contact" class="sec">
     <div class="wrap">
       <h2>Contact</h2>
@@ -159,11 +159,11 @@ footer a:hover{color:var(--gold)}
     </div>
   </section>
 </main>
- 
+
 <footer>
   <div class="wrap"><span>© <span id="yr">2026</span> Livesyedd</span><a href="#top">Back to top ↑</a></div>
 </footer>
- 
+
 <dialog id="dlg" aria-labelledby="d-title">
   <button id="close" type="button" aria-label="Close">×</button>
   <div class="d-art" id="d-art"></div>
@@ -179,7 +179,7 @@ footer a:hover{color:var(--gold)}
     </div>
   </div>
 </dialog>
- 
+
 <script>
 const R = [
   { name:"Murf", tag:"Rust · Windows", bg:"linear-gradient(135deg,#a39668,#1a1508)",
@@ -198,11 +198,11 @@ const R = [
     text:"An anime discovery site built with three teammates. Type a title, even misspelled, and it finds the show and recommends similar ones from a dataset of nearly 22,000 titles. I built the backend.",
     list:["Semantic search with ghost-text autocomplete","K-Means clusters and cosine similarity for recommendations","Optional local LLM to fix badly misspelled titles","Needs a Python server, so the code lives on GitHub rather than this page"] }
 ];
- 
+
 const $ = id => document.getElementById(id);
 const grid = $('grid'), dlg = $('dlg');
 let cur = 0;
- 
+
 R.forEach((r, i) => {
   const b = document.createElement('button');
   b.className = 'sleeve';
@@ -211,7 +211,7 @@ R.forEach((r, i) => {
   b.onclick = () => open(i);
   grid.appendChild(b);
 });
- 
+
 function open(i) {
   cur = (i + R.length) % R.length;
   const r = R[cur];
@@ -233,7 +233,7 @@ dlg.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') open(cur - 1);
   if (e.key === 'ArrowRight') open(cur + 1);
 });
- 
+
 /* splash */
 const lines = ['initializing livesyedd', 'loading releases ........ <b>ok</b>', 'loading themes .......... <b>ok</b>', 'ready.'];
 const boot = $('boot'), enter = $('enter'), splash = $('splash');
@@ -257,4 +257,3 @@ $('yr').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
- 
