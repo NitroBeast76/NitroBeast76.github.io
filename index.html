@@ -46,18 +46,18 @@ section{scroll-margin-top:4rem}
 
 /* hero */
 body{background:radial-gradient(ellipse 70% 40% at 25% 0,rgba(140,31,51,.22),transparent),var(--black)}
-.banner{margin-top:2rem;height:clamp(130px,20vw,190px);border-radius:18px;border:1px solid rgba(140,31,51,.6);
+.banner{display:flex;align-items:flex-end;padding:0 1.5rem 1rem calc(clamp(120px,18vw,180px) + 1.5rem + clamp(1.2rem,3vw,2rem));margin-top:2rem;height:clamp(130px,20vw,190px);border-radius:18px;border:1px solid rgba(140,31,51,.6);
 background:linear-gradient(to bottom,rgba(90,18,32,.75),rgba(5,5,5,.95)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Ctext x='36' y='52' font-size='46' font-family='Georgia,serif' font-style='italic' text-anchor='middle' fill='%238c1f33' fill-opacity='.45'%3EL%3C/text%3E%3C/svg%3E");
 box-shadow:0 0 40px rgba(140,31,51,.18)}
-.profile{display:grid;grid-template-columns:auto 1fr auto;gap:0 clamp(1.2rem,3vw,2rem);align-items:end;margin-top:calc(clamp(60px,9vw,90px) * -1);padding:0 1.5rem}
-.pfp{width:clamp(120px,18vw,180px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--black);outline:3px solid var(--gold);background:var(--ink);box-shadow:0 0 28px rgba(232,217,168,.25)}
-.who{padding-bottom:.4rem}
-.role{font-size:.98rem;margin-bottom:.2rem;position:relative;top:calc(clamp(60px,9vw,90px) * -.45)}
-.who h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.4rem,10vw,6.5rem);line-height:.95;letter-spacing:-.01em;background:linear-gradient(180deg,var(--ivory),var(--gold) 60%,var(--gold-dim));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.profile{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.5rem clamp(1.2rem,3vw,2rem);padding:0 1.5rem}
+.pfp{flex:none;margin-top:calc(clamp(60px,9vw,90px) * -1);width:clamp(120px,18vw,180px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--black);outline:3px solid var(--gold);background:var(--ink);box-shadow:0 0 28px rgba(232,217,168,.25)}
+.who{flex:1 1 300px;padding-top:.8rem}
+.role{font-size:.98rem;color:var(--ivory)}
+.who h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.4rem,10vw,6.5rem);line-height:.95;letter-spacing:-.01em;background:linear-gradient(180deg,var(--ivory),var(--gold) 60%,var(--gold-dim));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;width:fit-content}
 .who h1::after{content:"";display:inline-block;width:3px;height:.8em;margin-left:.12em;background:var(--wine);vertical-align:-.05em;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 .handle{color:var(--gold-dim);margin-top:.5rem}
-.actions{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;padding-bottom:.8rem}
+.actions{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;padding-top:1.2rem}
 .pill{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.4rem;border-radius:999px;border:1px solid var(--wine);color:var(--ivory);transition:background .2s,border-color .2s}
 .pill small{font-size:.75rem;color:var(--gold-dim)}
 .pill:hover{background:var(--wine-deep);border-color:var(--gold-dim)}
@@ -121,7 +121,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--gold-dim
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 footer a:hover{color:var(--gold)}
 
-@media(max-width:640px){.profile{grid-template-columns:1fr;gap:.8rem;padding:0 .5rem}.role{top:0}.stats{grid-template-columns:1fr 1fr}.stats div{border-left:0;border-top:1px solid var(--line);padding:1rem}.stats div:nth-child(-n+2){border-top:0}.me{padding-inline:.5rem}nav{gap:1.1rem}.d-art{aspect-ratio:16/9}}
+@media(max-width:640px){.banner{padding-left:1.2rem}.profile{padding:0 .5rem}.stats{grid-template-columns:1fr 1fr}.stats div{border-left:0;border-top:1px solid var(--line);padding:1rem}.stats div:nth-child(-n+2){border-top:0}.me{padding-inline:.5rem}nav{gap:1.1rem}.d-art{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -143,11 +143,10 @@ footer a:hover{color:var(--gold)}
 
 <main id="top">
   <div class="wrap">
-    <div class="banner" aria-hidden="true"></div>
+    <div class="banner"><p class="role">Student developer</p></div>
     <div class="profile">
       <img class="pfp" src="https://avatars.githubusercontent.com/u/197675383?v=4" alt="Livesyedd profile picture">
       <div class="who">
-        <p class="role">Student developer</p>
         <h1 id="nm" aria-label="Livesyedd">Livesyedd</h1>
         <p class="handle">@NitroBeast76</p>
       </div>
