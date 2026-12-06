@@ -4,198 +4,257 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Livesyedd</title>
-<meta name="description" content="Livesyedd is a student developer building small things and learning fast. Windows-Rice, Murf and more.">
+<meta name="description" content="Livesyedd, student developer. Releases: Windows-Rice, Murf and Anideas.">
 <meta name="theme-color" content="#050505">
 <meta name="color-scheme" content="dark">
+<meta property="og:title" content="Livesyedd">
+<meta property="og:description" content="Student developer. Windows-Rice, Murf and Anideas.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23050505'/><text x='50' y='72' font-size='64' text-anchor='middle' font-family='serif' fill='%23e8d9a8'>L</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --black: #050505;
-  --ink: #0f0d0c;
-  --gold: #e8d9a8;
-  --gold-dim: #a39668;
-  --ivory: #eee7d6;
-  --wine: #8c1f33;
-  --wine-deep: #5a1220;
-  --line: rgba(232, 217, 168, .22);
-  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; background: var(--black); }
-body {
-  background: var(--black);
-  color: var(--ivory);
-  font-family: var(--sans);
-  font-size: 1.05rem;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-.wrap { width: min(1080px, 100% - 3rem); margin-inline: auto; }
-
+:root{--black:#050505;--ink:#100d0d;--gold:#e8d9a8;--gold-dim:#a39668;--ivory:#eee7d6;--wine:#8c1f33;--wine-deep:#4a0f1b;--line:rgba(232,217,168,.22);
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--black)}
+body{background:var(--black);color:var(--ivory);font-family:var(--sans);font-size:1.05rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{width:min(1080px,100% - 3rem);margin-inline:auto}
+ 
+/* splash */
+#splash{position:fixed;inset:0;z-index:50;background:var(--black);display:grid;place-items:center;padding:2rem;transition:opacity .7s,visibility .7s}
+#splash.gone{opacity:0;visibility:hidden}
+#splash .box{width:min(30rem,100%)}
+#boot{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;color:var(--gold-dim);min-height:7.5rem;line-height:1.9}
+#boot b{color:var(--gold);font-weight:400}
+#enter{margin-top:2rem;font-family:var(--serif);font-size:2.2rem;color:var(--gold);border-bottom:1px solid var(--wine);padding-bottom:.2rem;opacity:0;transition:opacity .6s}
+#enter.show{opacity:1}
+#enter:hover{color:var(--ivory);border-color:var(--gold)}
+ 
 /* header */
-header { padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
-header .wrap { display: flex; justify-content: space-between; align-items: baseline; }
-.mark { font-family: var(--serif); font-size: 1.5rem; color: var(--gold); letter-spacing: .02em; }
-nav { display: flex; gap: 2rem; font-size: .95rem; color: var(--gold-dim); }
-nav a { padding-bottom: 2px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-nav a:hover { color: var(--gold); border-color: var(--wine); }
-
+header{position:sticky;top:0;z-index:10;background:rgba(5,5,5,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;padding:1.2rem 0}
+.mark{font-family:var(--serif);font-size:1.5rem;color:var(--gold)}
+nav{display:flex;gap:1.8rem;font-size:.95rem;color:var(--gold-dim)}
+nav a{border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--gold);border-color:var(--wine)}
+section{scroll-margin-top:4rem}
+ 
 /* hero */
-.hero { padding: clamp(5rem, 14vw, 10rem) 0 clamp(4rem, 9vw, 7rem); position: relative; }
-.hero h1 {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(4.2rem, 17vw, 13rem);
-  line-height: .9;
-  letter-spacing: -.02em;
-  color: var(--gold);
-  animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) both;
-}
-.hero p {
-  max-width: 34rem;
-  margin-top: 2.2rem;
-  font-size: 1.2rem;
-  color: var(--ivory);
-}
-.hero .rule {
-  width: 5rem; height: 3px; background: var(--wine);
-  margin-top: 2.6rem;
-}
-.hero .actions { margin-top: 2.2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
-.btn {
-  display: inline-block; padding: .8rem 1.6rem;
-  border: 1px solid var(--gold); color: var(--gold);
-  transition: background .2s, color .2s, border-color .2s;
-}
-.btn:hover { background: var(--wine); border-color: var(--wine); color: var(--ivory); }
-.btn.solid { background: var(--gold); color: var(--black); }
-.btn.solid:hover { background: var(--wine); border-color: var(--wine); color: var(--ivory); }
-@keyframes rise { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
-
-/* sections */
-section { padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--line); }
-h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(2.2rem, 5vw, 3.4rem); color: var(--gold); line-height: 1.1; margin-bottom: .6rem; }
-.sub { color: var(--gold-dim); max-width: 32rem; margin-bottom: 3rem; }
-
-/* work ledger */
-.ledger { list-style: none; border-top: 1px solid var(--line); }
-.ledger a {
-  display: grid; grid-template-columns: 1fr auto; gap: .4rem 2rem;
-  padding: 1.8rem 1.2rem 1.8rem 1.4rem;
-  border-bottom: 1px solid var(--line);
-  border-left: 3px solid transparent;
-  transition: background .25s, border-color .25s;
-}
-.ledger a:hover { background: var(--ink); border-left-color: var(--wine); }
-.ledger h3 { font-family: var(--serif); font-weight: 500; font-size: 1.9rem; color: var(--gold); line-height: 1.2; }
-.ledger .desc { grid-column: 1; color: var(--ivory); max-width: 40rem; }
-.ledger .meta { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; color: var(--gold-dim); font-size: .95rem; }
-.ledger .meta span { display: block; }
-.flag { background: var(--wine-deep); border-left-color: var(--wine) !important; }
-.flag .tag { display: inline-block; margin-left: .8rem; padding: .1rem .7rem; font-family: var(--sans); font-size: .8rem; background: var(--wine); color: var(--ivory); vertical-align: middle; }
-
-/* about + contact */
-.about p { max-width: 38rem; font-family: var(--serif); font-size: 1.55rem; line-height: 1.5; color: var(--ivory); }
-.about p + p { margin-top: 1.2rem; }
-.about p em { color: var(--gold); }
-.contact p { max-width: 32rem; margin-bottom: 2rem; }
-footer { padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--gold-dim); font-size: .9rem; }
-
-@media (max-width: 640px) {
-  nav { gap: 1.2rem; }
-  .ledger a { grid-template-columns: 1fr; }
-  .ledger .meta { grid-column: 1; grid-row: auto; text-align: left; margin-top: .4rem; }
-  .ledger .meta span { display: inline; margin-right: 1rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .hero h1 { animation: none; }
-  * { transition: none !important; }
-}
+.hero{padding:clamp(4rem,10vw,8rem) 0 clamp(3rem,7vw,5rem);display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.pfp{width:clamp(110px,18vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid var(--gold);padding:6px;background:var(--ink)}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(3.6rem,12vw,9rem);line-height:.9;letter-spacing:-.02em;color:var(--gold)}
+.role{margin-top:1.2rem;font-size:1.15rem}
+.stats{display:flex;flex-wrap:wrap;gap:2.5rem;margin-top:2rem;padding-top:1.4rem;border-top:3px solid var(--wine);width:fit-content}
+.stats div{display:flex;flex-direction:column}
+.stats strong{font-family:var(--serif);font-weight:500;font-size:1.7rem;color:var(--gold);line-height:1.2}
+.stats span{font-size:.85rem;color:var(--gold-dim)}
+.actions{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.6rem;border:1px solid var(--gold);color:var(--gold);transition:background .2s,color .2s,border-color .2s}
+.btn:hover,.btn.solid:hover{background:var(--wine);border-color:var(--wine);color:var(--ivory)}
+.btn.solid{background:var(--gold);color:var(--black)}
+ 
+/* generic sections */
+.sec{padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5vw,3.4rem);color:var(--gold);line-height:1.1;margin-bottom:.6rem}
+.sub{color:var(--gold-dim);max-width:32rem;margin-bottom:2.5rem}
+.about p{max-width:38rem;font-family:var(--serif);font-size:1.55rem;line-height:1.5}
+.about p+p{margin-top:1.2rem}
+.about em{color:var(--gold)}
+ 
+/* releases */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2rem}
+.sleeve{text-align:left;display:block;width:100%}
+.cover{aspect-ratio:1;position:relative;overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end;padding:1.2rem;background:var(--bg);transition:transform .3s,border-color .3s}
+.cover::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;opacity:.55}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,.9),transparent 65%)}
+.cover span{position:relative;z-index:1;font-family:var(--serif);font-size:2rem;color:var(--gold);line-height:1.05}
+.sleeve:hover .cover{transform:translateY(-6px);border-color:var(--wine)}
+.cap{margin-top:.9rem;font-size:.95rem;color:var(--gold-dim)}
+.cap b{display:block;font-weight:500;color:var(--ivory);font-size:1.05rem}
+ 
+/* dialog */
+dialog{margin:auto;width:min(860px,100% - 2rem);max-height:92vh;overflow:auto;background:var(--ink);color:var(--ivory);border:1px solid var(--gold-dim);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+.d-art{aspect-ratio:21/9;background:var(--bg);position:relative;border-bottom:3px solid var(--wine)}
+.d-art::before{content:"";position:absolute;inset:0;background:var(--img) center/cover}
+.d-body{padding:clamp(1.5rem,4vw,2.6rem)}
+.d-body h3{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5vw,3.2rem);color:var(--gold);line-height:1.1}
+.d-tag{color:var(--gold-dim);margin:.3rem 0 1.4rem}
+.d-body p{max-width:42rem}
+.d-body ul{margin:1.2rem 0 1.8rem 1.2rem;color:var(--ivory)}
+.d-body li+li{margin-top:.3rem}
+.d-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--gold-dim)}
+.d-nav button:hover{color:var(--gold)}
+#close{position:absolute;top:.8rem;right:1rem;z-index:2;font-size:1.6rem;color:var(--ivory);background:rgba(5,5,5,.7);width:2.4rem;height:2.4rem;border-radius:50%}
+#close:hover{background:var(--wine)}
+ 
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--gold-dim);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a:hover{color:var(--gold)}
+ 
+@media(max-width:640px){.hero{grid-template-columns:1fr}nav{gap:1.1rem}.d-art{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
-<body>
-
+<body class="locked">
+ 
+<div id="splash" role="dialog" aria-label="Welcome">
+  <div class="box">
+    <div id="boot" aria-live="polite"></div>
+    <button id="enter" type="button">click to enter</button>
+  </div>
+</div>
+ 
 <header>
   <div class="wrap">
     <a class="mark" href="#top">Livesyedd</a>
-    <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#work">Releases</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
-
+ 
 <main id="top">
   <div class="wrap hero">
-    <h1>Livesyedd</h1>
-    <p>Student developer. I build small things, break them, and learn how they work.</p>
-    <div class="rule"></div>
-    <div class="actions">
-      <a class="btn solid" href="#work">See my work</a>
-      <a class="btn" href="#contact">Get in touch</a>
+    <img class="pfp" src="https://avatars.githubusercontent.com/u/197675383?v=4" alt="Livesyedd profile picture">
+    <div>
+      <h1>Livesyedd</h1>
+      <p class="role">Student developer. I build small things and learn how they work.</p>
+      <div class="stats">
+        <div><strong>3</strong><span>Releases</span></div>
+        <div><strong>Murf</strong><span>Latest release</span></div>
+        <div><strong>Rust, PowerShell, Python</strong><span>Genres</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn solid" href="#work">Explore the releases</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
     </div>
   </div>
-
-  <section id="work">
+ 
+  <section id="work" class="sec">
     <div class="wrap">
-      <h2>Work</h2>
-      <p class="sub">A few things I've built. Each one opens on GitHub.</p>
-      <ul class="ledger">
-        <li>
-          <a class="flag" href="https://github.com/NitroBeast76/Windows-Rice">
-            <h3>Windows-Rice<span class="tag">Featured</span></h3>
-            <p class="desc">A Windows 10/11 setup you install once. GlazeWM, YASB and a curated set of CLI tools, deployed by a safe PowerShell script with a matching uninstaller.</p>
-            <div class="meta"><span>CSS</span><span>14 stars</span></div>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/NitroBeast76/Murf">
-            <h3>Murf</h3>
-            <!-- TODO: replace with a one-line description of what Murf does -->
-            <p class="desc">A Rust project. Add a line here about what it does and why you made it.</p>
-            <div class="meta"><span>Rust</span><span>10 stars</span></div>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/NitroBeast76/anime-recommender">
-            <h3>anime-recommender</h3>
-            <p class="desc">A web page that suggests anime to watch next.</p>
-            <div class="meta"><span>HTML</span></div>
-          </a>
-        </li>
-      </ul>
+      <h2>Releases</h2>
+      <p class="sub">Pick a sleeve to open the release.</p>
+      <div class="grid" id="grid"></div>
     </div>
   </section>
-
-  <section id="about" class="about">
+ 
+  <section id="about" class="sec about">
     <div class="wrap">
       <h2>About</h2>
       <p>I'm early in my programming journey and happy to say so. My routine is simple: learn something, practice it, build a small thing with it, repeat.</p>
       <p>I like clean, readable code, kind feedback and <em>quiet focus with snacks</em>. I don't like gatekeeping or bugs that make no sense.</p>
     </div>
   </section>
-
-  <section id="contact" class="contact">
+ 
+  <section id="contact" class="sec">
     <div class="wrap">
       <h2>Contact</h2>
-      <p>The best place to reach me is GitHub. Say hi, ask what I'm learning, or share a project.</p>
+      <p class="sub">The best place to reach me is GitHub. Say hi, ask what I'm learning, or share a project.</p>
       <a class="btn solid" href="https://github.com/NitroBeast76">Visit my GitHub</a>
     </div>
   </section>
 </main>
-
+ 
 <footer>
-  <div class="wrap">© <span id="yr">2026</span> Livesyedd</div>
+  <div class="wrap"><span>© <span id="yr">2026</span> Livesyedd</span><a href="#top">Back to top ↑</a></div>
 </footer>
-
-<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+ 
+<dialog id="dlg" aria-labelledby="d-title">
+  <button id="close" type="button" aria-label="Close">×</button>
+  <div class="d-art" id="d-art"></div>
+  <div class="d-body">
+    <h3 id="d-title"></h3>
+    <p class="d-tag" id="d-tag"></p>
+    <p id="d-text"></p>
+    <ul id="d-list"></ul>
+    <a class="btn solid" id="d-link" href="#">View on GitHub</a>
+    <div class="d-nav">
+      <button type="button" id="prev" aria-label="Previous release">← Previous</button>
+      <button type="button" id="next" aria-label="Next release">Next →</button>
+    </div>
+  </div>
+</dialog>
+ 
+<script>
+const R = [
+  { name:"Murf", tag:"Rust · Windows", bg:"linear-gradient(135deg,#a39668,#1a1508)",
+    img:"https://raw.githubusercontent.com/NitroBeast76/Murf/main/assets/showcase/desktop.png",
+    url:"https://github.com/NitroBeast76/Murf",
+    text:"Wallpaper-driven theming for Windows. Change your wallpaper and your desktop follows: Murf pulls a palette from the image with Matugen and applies it to your apps.",
+    list:["Themes Windows Terminal, GlazeWM, YASB, Starship, Fastfetch and the Windows accent color","Transactional apply: rolls files back if an app fails mid-theme","Watches for wallpaper changes, with a Ctrl + Alt + M hotkey to re-apply","Sits in the system tray and skips apps that aren't installed"] },
+  { name:"Windows-Rice", tag:"PowerShell · Config", bg:"linear-gradient(135deg,#8c1f33,#150408)",
+    img:"https://raw.githubusercontent.com/NitroBeast76/Windows-Rice/main/assets/screenshots/tiling.jpg",
+    url:"https://github.com/NitroBeast76/Windows-Rice",
+    text:"A Windows 10/11 rice you install once. GlazeWM, YASB, Starship and a curated set of CLI tools, deployed by a PowerShell script that backs up first and comes with an uninstaller.",
+    list:["One command to install, one command to undo","Ten themes that swap the whole desktop at once","Backs up anything it overwrites and only removes what it installed","No admin rights needed, MIT licensed"] },
+  { name:"Anideas", tag:"Python · Flask · Team project", bg:"linear-gradient(135deg,#2a2438,#07060b)",
+    img:"https://raw.githubusercontent.com/NitroBeast76/anime-recommender/main/static/preview.png",
+    url:"https://github.com/NitroBeast76/anime-recommender",
+    text:"An anime discovery site built with three teammates. Type a title, even misspelled, and it finds the show and recommends similar ones from a dataset of nearly 22,000 titles. I built the backend.",
+    list:["Semantic search with ghost-text autocomplete","K-Means clusters and cosine similarity for recommendations","Optional local LLM to fix badly misspelled titles","Needs a Python server, so the code lives on GitHub rather than this page"] }
+];
+ 
+const $ = id => document.getElementById(id);
+const grid = $('grid'), dlg = $('dlg');
+let cur = 0;
+ 
+R.forEach((r, i) => {
+  const b = document.createElement('button');
+  b.className = 'sleeve';
+  b.innerHTML = '<div class="cover" style="--bg:' + r.bg + ';--img:url(' + r.img + ')"><span>' + r.name + '</span></div>' +
+                '<div class="cap"><b>' + r.name + '</b>' + r.tag + '</div>';
+  b.onclick = () => open(i);
+  grid.appendChild(b);
+});
+ 
+function open(i) {
+  cur = (i + R.length) % R.length;
+  const r = R[cur];
+  const art = $('d-art');
+  art.style.setProperty('--bg', r.bg);
+  art.style.setProperty('--img', 'url(' + r.img + ')');
+  $('d-title').textContent = r.name;
+  $('d-tag').textContent = r.tag;
+  $('d-text').textContent = r.text;
+  $('d-list').innerHTML = r.list.map(x => '<li>' + x + '</li>').join('');
+  $('d-link').href = r.url;
+  if (!dlg.open) dlg.showModal();
+}
+$('close').onclick = () => dlg.close();
+$('prev').onclick = () => open(cur - 1);
+$('next').onclick = () => open(cur + 1);
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') open(cur - 1);
+  if (e.key === 'ArrowRight') open(cur + 1);
+});
+ 
+/* splash */
+const lines = ['initializing livesyedd', 'loading releases ........ <b>ok</b>', 'loading themes .......... <b>ok</b>', 'ready.'];
+const boot = $('boot'), enter = $('enter'), splash = $('splash');
+function leave() {
+  splash.classList.add('gone');
+  document.body.classList.remove('locked');
+  try { sessionStorage.setItem('entered', '1'); } catch (e) {}
+}
+let seen = false;
+try { seen = sessionStorage.getItem('entered') === '1'; } catch (e) {}
+if (seen) { splash.classList.add('gone'); document.body.classList.remove('locked'); }
+else {
+  const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  lines.forEach((l, i) => setTimeout(() => {
+    boot.insertAdjacentHTML('beforeend', '&gt; ' + l + '<br>');
+    if (i === lines.length - 1) { enter.classList.add('show'); enter.focus(); }
+  }, fast ? 0 : 450 * (i + 1)));
+  enter.onclick = leave;
+}
+$('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
+ 
