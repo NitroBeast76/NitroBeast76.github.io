@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .wrap{width:min(1080px,100% - 3rem);margin-inline:auto}
- 
+
 /* splash */
 #splash{position:fixed;inset:0;z-index:50;background:var(--black);display:grid;place-items:center;padding:2rem;transition:opacity .7s,visibility .7s}
 #splash.gone{opacity:0;visibility:hidden}
@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #enter{margin-top:2rem;font-family:var(--serif);font-size:2.2rem;color:var(--gold);border-bottom:1px solid var(--wine);padding-bottom:.2rem;opacity:0;transition:opacity .6s}
 #enter.show{opacity:1}
 #enter:hover{color:var(--ivory);border-color:var(--gold)}
- 
+
 /* header */
 header{position:sticky;top:0;z-index:10;background:rgba(5,5,5,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:baseline;padding:1.2rem 0}
@@ -43,21 +43,45 @@ nav{display:flex;gap:1.8rem;font-size:.95rem;color:var(--gold-dim)}
 nav a{border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 nav a:hover{color:var(--gold);border-color:var(--wine)}
 section{scroll-margin-top:4rem}
- 
+
 /* hero */
-.hero{padding:clamp(4rem,10vw,8rem) 0 clamp(3rem,7vw,5rem);display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
-.pfp{width:clamp(110px,18vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid var(--gold);padding:6px;background:var(--ink)}
-.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(3.6rem,12vw,9rem);line-height:.9;letter-spacing:-.02em;color:var(--gold)}
-.role{margin-top:1.2rem;font-size:1.15rem}
-.stats{display:flex;flex-wrap:wrap;gap:2.5rem;margin-top:2rem;padding-top:1.4rem;border-top:3px solid var(--wine);width:fit-content}
-.stats div{display:flex;flex-direction:column}
-.stats strong{font-family:var(--serif);font-weight:500;font-size:1.7rem;color:var(--gold);line-height:1.2}
-.stats span{font-size:.85rem;color:var(--gold-dim)}
-.actions{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap}
+body{background:radial-gradient(ellipse 70% 40% at 25% 0,rgba(140,31,51,.22),transparent),var(--black)}
+.banner{margin-top:2rem;height:clamp(130px,20vw,190px);border-radius:18px;border:1px solid rgba(140,31,51,.6);
+background:linear-gradient(to bottom,rgba(90,18,32,.75),rgba(5,5,5,.95)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Ctext x='36' y='52' font-size='46' font-family='Georgia,serif' font-style='italic' text-anchor='middle' fill='%238c1f33' fill-opacity='.45'%3EL%3C/text%3E%3C/svg%3E");
+box-shadow:0 0 40px rgba(140,31,51,.18)}
+.profile{display:grid;grid-template-columns:auto 1fr auto;gap:0 clamp(1.2rem,3vw,2rem);align-items:end;margin-top:calc(clamp(60px,9vw,90px) * -1);padding:0 1.5rem}
+.pfp{width:clamp(120px,18vw,180px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--black);outline:3px solid var(--gold);background:var(--ink);box-shadow:0 0 28px rgba(232,217,168,.25)}
+.who{padding-bottom:.4rem}
+.role{font-size:.98rem;margin-bottom:.2rem;position:relative;top:calc(clamp(60px,9vw,90px) * -.45)}
+.who h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.4rem,10vw,6.5rem);line-height:.95;letter-spacing:-.01em;background:linear-gradient(180deg,var(--ivory),var(--gold) 60%,var(--gold-dim));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.who h1::after{content:"";display:inline-block;width:3px;height:.8em;margin-left:.12em;background:var(--wine);vertical-align:-.05em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.handle{color:var(--gold-dim);margin-top:.5rem}
+.actions{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;padding-bottom:.8rem}
+.pill{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.4rem;border-radius:999px;border:1px solid var(--wine);color:var(--ivory);transition:background .2s,border-color .2s}
+.pill small{font-size:.75rem;color:var(--gold-dim)}
+.pill:hover{background:var(--wine-deep);border-color:var(--gold-dim)}
+.pill.solid{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:500}
+.pill.solid:hover{background:var(--wine);border-color:var(--wine);color:var(--ivory)}
+.icon{display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+.icon:hover{background:var(--wine-deep);border-color:var(--gold-dim)}
+.icon svg{width:1.15rem;height:1.15rem;fill:var(--ivory)}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin-top:2.2rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:1.2rem 2rem;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:1.5rem}
+.stats span{display:block;font-size:.85rem;color:var(--gold-dim)}
+.stats strong{display:block;font-weight:500;font-size:1.15rem;color:var(--ivory);line-height:1.4}
+.stats em{font-style:normal;font-size:.8rem;color:var(--gold-dim)}
+.stats .big{font-family:var(--serif);font-size:2.2rem;line-height:1.1;color:var(--gold)}
+.me{padding:1.6rem 1.5rem 3.5rem}
+.me h2{font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--gold-dim);margin:0 0 .3rem}
+.me p{max-width:40rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.tags span{padding:.15rem .8rem;font-size:.82rem;border:1px solid var(--line);border-radius:999px;color:var(--gold-dim);background:rgba(255,255,255,.02)}
 .btn{display:inline-block;padding:.8rem 1.6rem;border:1px solid var(--gold);color:var(--gold);transition:background .2s,color .2s,border-color .2s}
 .btn:hover,.btn.solid:hover{background:var(--wine);border-color:var(--wine);color:var(--ivory)}
 .btn.solid{background:var(--gold);color:var(--black)}
- 
+
 /* generic sections */
 .sec{padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line)}
 h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5vw,3.4rem);color:var(--gold);line-height:1.1;margin-bottom:.6rem}
@@ -65,7 +89,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5vw,3.4rem);c
 .about p{max-width:38rem;font-family:var(--serif);font-size:1.55rem;line-height:1.5}
 .about p+p{margin-top:1.2rem}
 .about em{color:var(--gold)}
- 
+
 /* releases */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2rem}
 .sleeve{text-align:left;display:block;width:100%}
@@ -76,7 +100,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5vw,3.4rem);c
 .sleeve:hover .cover{transform:translateY(-6px);border-color:var(--wine)}
 .cap{margin-top:.9rem;font-size:.95rem;color:var(--gold-dim)}
 .cap b{display:block;font-weight:500;color:var(--ivory);font-size:1.05rem}
- 
+
 /* dialog */
 dialog{margin:auto;width:min(860px,100% - 2rem);max-height:92vh;overflow:auto;background:var(--ink);color:var(--ivory);border:1px solid var(--gold-dim);padding:0}
 dialog::backdrop{background:rgba(0,0,0,.82)}
@@ -92,49 +116,60 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 .d-nav button:hover{color:var(--gold)}
 #close{position:absolute;top:.8rem;right:1rem;z-index:2;font-size:1.6rem;color:var(--ivory);background:rgba(5,5,5,.7);width:2.4rem;height:2.4rem;border-radius:50%}
 #close:hover{background:var(--wine)}
- 
+
 footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--gold-dim);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 footer a:hover{color:var(--gold)}
- 
-@media(max-width:640px){.hero{grid-template-columns:1fr}nav{gap:1.1rem}.d-art{aspect-ratio:16/9}}
+
+@media(max-width:640px){.profile{grid-template-columns:1fr;gap:.8rem;padding:0 .5rem}.role{top:0}.stats{grid-template-columns:1fr 1fr}.stats div{border-left:0;border-top:1px solid var(--line);padding:1rem}.stats div:nth-child(-n+2){border-top:0}.me{padding-inline:.5rem}nav{gap:1.1rem}.d-art{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body class="locked">
- 
+
 <div id="splash" role="dialog" aria-label="Welcome">
   <div class="box">
     <div id="boot" aria-live="polite"></div>
     <button id="enter" type="button">click to enter</button>
   </div>
 </div>
- 
+
 <header>
   <div class="wrap">
     <a class="mark" href="#top">Livesyedd</a>
-    <nav aria-label="Main"><a href="#about">About</a><a href="#work">Releases</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Main"><a href="#work">Releases</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
- 
+
 <main id="top">
-  <div class="wrap hero">
-    <img class="pfp" src="https://avatars.githubusercontent.com/u/197675383?v=4" alt="Livesyedd profile picture">
-    <div>
-      <h1>Livesyedd</h1>
-      <p class="role">Student developer. I build small things and learn how they work.</p>
-      <div class="stats">
-        <div><strong>3</strong><span>Releases</span></div>
-        <div><strong>Murf</strong><span>Latest release</span></div>
-        <div><strong>Rust, PowerShell, Python</strong><span>Genres</span></div>
+  <div class="wrap">
+    <div class="banner" aria-hidden="true"></div>
+    <div class="profile">
+      <img class="pfp" src="https://avatars.githubusercontent.com/u/197675383?v=4" alt="Livesyedd profile picture">
+      <div class="who">
+        <p class="role">Student developer</p>
+        <h1 id="nm" aria-label="Livesyedd">Livesyedd</h1>
+        <p class="handle">@NitroBeast76</p>
       </div>
       <div class="actions">
-        <a class="btn solid" href="#work">Explore the releases</a>
-        <a class="btn" href="#contact">Get in touch</a>
+        <a class="pill solid" href="#work">Explore the releases</a>
+        <a class="pill" href="#contact">Get in touch <small>GitHub</small></a>
+        <a class="icon" href="https://github.com/NitroBeast76" aria-label="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
       </div>
     </div>
+    <div class="stats">
+      <div><span>Releases</span><strong class="big">3</strong></div>
+      <div><span>Latest release</span><strong>Murf</strong><em>Wallpaper theming for Windows</em></div>
+      <div><span>Genres</span><strong>Rust, PowerShell, Python</strong></div>
+      <div><span>Currently</span><strong>Learning the fundamentals</strong><em>One small project at a time</em></div>
+    </div>
+    <div class="me">
+      <h2>About</h2>
+      <p>I'm early in my programming journey and happy to say so. I learn something, practice it, build a small thing with it, and repeat. I like clean code, kind feedback and quiet focus with snacks.</p>
+      <div class="tags"><span>Rust</span><span>Python</span><span>PowerShell</span><span>Flask</span><span>HTML</span><span>CSS</span><span>Windows</span><span>Git</span></div>
+    </div>
   </div>
- 
+
   <section id="work" class="sec">
     <div class="wrap">
       <h2>Releases</h2>
@@ -142,15 +177,7 @@ footer a:hover{color:var(--gold)}
       <div class="grid" id="grid"></div>
     </div>
   </section>
- 
-  <section id="about" class="sec about">
-    <div class="wrap">
-      <h2>About</h2>
-      <p>I'm early in my programming journey and happy to say so. My routine is simple: learn something, practice it, build a small thing with it, repeat.</p>
-      <p>I like clean, readable code, kind feedback and <em>quiet focus with snacks</em>. I don't like gatekeeping or bugs that make no sense.</p>
-    </div>
-  </section>
- 
+
   <section id="contact" class="sec">
     <div class="wrap">
       <h2>Contact</h2>
@@ -159,11 +186,11 @@ footer a:hover{color:var(--gold)}
     </div>
   </section>
 </main>
- 
+
 <footer>
   <div class="wrap"><span>© <span id="yr">2026</span> Livesyedd</span><a href="#top">Back to top ↑</a></div>
 </footer>
- 
+
 <dialog id="dlg" aria-labelledby="d-title">
   <button id="close" type="button" aria-label="Close">×</button>
   <div class="d-art" id="d-art"></div>
@@ -179,7 +206,7 @@ footer a:hover{color:var(--gold)}
     </div>
   </div>
 </dialog>
- 
+
 <script>
 const R = [
   { name:"Murf", tag:"Rust · Windows", bg:"linear-gradient(135deg,#a39668,#1a1508)",
@@ -198,11 +225,11 @@ const R = [
     text:"An anime discovery site built with three teammates. Type a title, even misspelled, and it finds the show and recommends similar ones from a dataset of nearly 22,000 titles. I built the backend.",
     list:["Semantic search with ghost-text autocomplete","K-Means clusters and cosine similarity for recommendations","Optional local LLM to fix badly misspelled titles","Needs a Python server, so the code lives on GitHub rather than this page"] }
 ];
- 
+
 const $ = id => document.getElementById(id);
 const grid = $('grid'), dlg = $('dlg');
 let cur = 0;
- 
+
 R.forEach((r, i) => {
   const b = document.createElement('button');
   b.className = 'sleeve';
@@ -211,7 +238,7 @@ R.forEach((r, i) => {
   b.onclick = () => open(i);
   grid.appendChild(b);
 });
- 
+
 function open(i) {
   cur = (i + R.length) % R.length;
   const r = R[cur];
@@ -233,11 +260,18 @@ dlg.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') open(cur - 1);
   if (e.key === 'ArrowRight') open(cur + 1);
 });
- 
+
 /* splash */
 const lines = ['initializing livesyedd', 'loading releases ........ <b>ok</b>', 'loading themes .......... <b>ok</b>', 'ready.'];
 const boot = $('boot'), enter = $('enter'), splash = $('splash');
+function typeName() {
+  const el = $('nm'), t = 'Livesyedd';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0; el.textContent = '';
+  (function step() { el.textContent = t.slice(0, ++i); if (i < t.length) setTimeout(step, 110); })();
+}
 function leave() {
+  typeName();
   splash.classList.add('gone');
   document.body.classList.remove('locked');
   try { sessionStorage.setItem('entered', '1'); } catch (e) {}
@@ -257,4 +291,3 @@ $('yr').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
- 
